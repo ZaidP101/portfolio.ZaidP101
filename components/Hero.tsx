@@ -4,8 +4,7 @@ import { motion } from "framer-motion";
 import { MouseTracker } from "./MouseTracker";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Github, Linkedin, Mail, Download, Code, Zap, Brain, Server } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Globe, ExternalLink, Mail, Download, Code2, Zap, Brain, Server } from "lucide-react";
 
 export function Hero() {
   return (
@@ -67,7 +66,7 @@ export function Hero() {
           >
             <Button size="xl" asChild>
               <a href="#projects" className="flex items-center gap-2">
-                <Code className="w-5 h-5" />
+                <Code2 className="w-5 h-5" />
                 View Projects
               </a>
             </Button>
@@ -94,7 +93,7 @@ export function Hero() {
               Microservices
             </Badge>
             <Badge variant="outline" className="gap-1">
-              <Code className="w-3 h-3" />
+              <Code2 className="w-3 h-3" />
               Full Stack
             </Badge>
             <Badge variant="outline" className="gap-1">
@@ -110,10 +109,10 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.6 }}
         >
-          <StatCard icon={Github} value="50+" label="Repositories" />
-          <StatCard icon=Zap value="4" label="Major Projects" />
-          <StatCard icon=Brain value="3+" label="Years Experience" />
-          <StatCard icon=Code value="9.1" label="MCA CGPA" />
+          <StatCard icon={Globe} value="50+" label="Repositories" />
+          <StatCard icon={Zap} value="4" label="Major Projects" />
+          <StatCard icon={Brain} value="3+" label="Years Experience" />
+          <StatCard icon={Code2} value="9.1" label="MCA CGPA" />
         </motion.div>
 
         <motion.div
@@ -123,11 +122,11 @@ export function Hero() {
           transition={{ delay: 0.8, duration: 0.6 }}
         >
           <a href="https://github.com/ZaidP101" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
-            <Github className="w-6 h-6" />
+            <Globe className="w-6 h-6" />
             <span>GitHub</span>
           </a>
           <a href="https://www.linkedin.com/in/zaid-patel-ba5950222" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
-            <Linkedin className="w-6 h-6" />
+            <ExternalLink className="w-6 h-6" />
             <span>LinkedIn</span>
           </a>
           <a href="mailto:zpatel044@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors">

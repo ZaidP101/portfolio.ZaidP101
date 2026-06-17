@@ -8,12 +8,20 @@ interface GitHubHeatmapProps {
   className?: string;
 }
 
-const LEVEL_COLORS = [
+const LEVEL_COLORS_CLASS = [
   "bg-zinc-200 dark:bg-zinc-800",
   "bg-green-300 dark:bg-green-900/30",
   "bg-green-400 dark:bg-green-800/50",
   "bg-green-500 dark:bg-green-700/70",
   "bg-green-600 dark:bg-green-600",
+];
+
+const LEVEL_COLORS_HEX = [
+  "#e4e4e7",
+  "#86efac",
+  "#4ade80",
+  "#22c55e",
+  "#16a34a",
 ];
 
 export function GitHubHeatmap({ contributions, className }: GitHubHeatmapProps) {
@@ -68,9 +76,9 @@ export function GitHubHeatmap({ contributions, className }: GitHubHeatmapProps) 
                 <motion.div
                   key={day.date}
                   className="w-2.5 h-2.5 rounded-[2px] transition-colors"
-                  style={{
-                    backgroundColor: LEVEL_COLORS[day.level],
-                  }}
+                    style={{
+                      backgroundColor: LEVEL_COLORS_HEX[day.level],
+                    }}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: weekIndex * 0.02 + dayIndex * 0.01, type: "spring", stiffness: 500 }}
@@ -86,8 +94,8 @@ export function GitHubHeatmap({ contributions, className }: GitHubHeatmapProps) 
       <div className="flex items-center gap-2 mt-4 text-xs text-muted-foreground">
         <span>Less</span>
         <div className="flex gap-1">
-          {LEVEL_COLORS.map((color, i) => (
-            <div key={i} className="w-3 h-3 rounded-[2px] ${color}" />
+          {LEVEL_COLORS_CLASS.map((color, i) => (
+            <div key={i} className={`w-3 h-3 rounded-[2px] ${color}`} />
           ))}
         </div>
         <span>More</span>
