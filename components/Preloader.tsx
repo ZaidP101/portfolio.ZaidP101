@@ -1,39 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import gsap from "gsap";
-import {
-  siReact,
-  siJavascript,
-  siTypescript,
-  siOpenjdk,
-  siSpringboot,
-  siNodedotjs,
-  siDocker,
-  siMongodb,
-  siPostgresql,
-  siGit,
-  siTailwindcss,
-  siNextdotjs,
-} from "simple-icons";
 import { stopLenis, startLenis } from "@/lib/lenis";
 
 const PRELOADER_KEY = "zp_preloader_shown";
 
-const TECH_ICONS = [
-  siReact,
-  siJavascript,
-  siTypescript,
-  siOpenjdk,
-  siSpringboot,
-  siNodedotjs,
-  siDocker,
-  siMongodb,
-  siPostgresql,
-  siGit,
-  siTailwindcss,
-  siNextdotjs,
-];
+const WORDS = ["ZAID", "PATEL"];
 
 export function PreloaderGate() {
   const [show, setShow] = useState(false);
@@ -55,24 +28,6 @@ export function PreloaderGate() {
 }
 
 function Preloader({ onDone }: { onDone: () => void }) {
-  const ring = useMemo(
-    () =>
-      TECH_ICONS.map((_, i) => {
-        const angle = (i / TECH_ICONS.length) * Math.PI * 2;
-        const radius = 150;
-        return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
-      }),
-    []
-  );
-
-  const scatter = useMemo(() => {
-    if (typeof window === "undefined") return TECH_ICONS.map(() => ({ x: 0, y: 0 }));
-    return TECH_ICONS.map(() => ({
-      x: gsap.utils.random(-window.innerWidth / 2.4, window.innerWidth / 2.4),
-      y: gsap.utils.random(-window.innerHeight / 2.4, window.innerHeight / 2.4),
-    }));
-  }, []);
-
   useEffect(() => {
     stopLenis();
     document.body.style.overflow = "hidden";
@@ -99,38 +54,30 @@ function Preloader({ onDone }: { onDone: () => void }) {
       };
     }
 
-    const icons = gsap.utils.toArray<HTMLElement>(".pl-icon");
-    gsap.set(icons, {
-      x: (i: number) => ring[i].x,
-      y: (i: number) => ring[i].y,
-    });
-
     const tl = gsap.timeline({ onComplete: finish });
 
-    tl.from(icons, {
-      x: (i: number) => scatter[i].x,
-      y: (i: number) => scatter[i].y,
+    tl.from(".pl-letter", {
       opacity: 0,
-      scale: 0.2,
-      rotate: () => gsap.utils.random(-90, 90),
-      duration: 0.9,
-      stagger: 0.06,
-      ease: "back.out(1.5)",
+      y: 60,
+      rotateX: -90,
+      duration: 0.7,
+      stagger: 0.05,
+      ease: "power3.out",
     })
       .fromTo(
-        ".pl-mono",
-        { opacity: 0, scale: 0.6 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" },
-        "-=0.3"
+        ".pl-line",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 1.4, ease: "power2.inOut" },
+        "-=0.4"
       )
       .fromTo(
-        ".pl-loading",
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.4 },
-        "-=0.2"
+        ".pl-sub",
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+        "-=0.4"
       )
-      .to({}, { duration: 0.6 })
-      .to(".pl-center", { opacity: 0, scale: 0.92, duration: 0.35, ease: "power2.in" })
+      .to({}, { duration: 0.5 })
+      .to(".pl-center", { opacity: 0, scale: 0.95, duration: 0.35, ease: "power2.in" })
       .to(".pl-panel-top", { yPercent: -100, duration: 0.85, ease: "power4.inOut" }, "-=0.1")
       .to(".pl-panel-bottom", { yPercent: 100, duration: 0.85, ease: "power4.inOut" }, "<");
 
@@ -145,82 +92,35 @@ function Preloader({ onDone }: { onDone: () => void }) {
   return (
     <div className="pl-overlay fixed inset-0 z-[100] overflow-hidden bg-[#0a0a0a]">
       <div className="pl-center absolute inset-0 z-10 flex flex-col items-center justify-center">
-        <div className="relative h-[360px] w-[360px] flex items-center justify-center">
-          {TECH_ICONS.map((icon, i) => (
-            <TechIcon key={icon.title} icon={icon} index={i} />
-          ))}
-
-          <div className="pl-mono absolute inset-0 flex items-center justify-center">
-            <div className="flex flex-col items-center">
-              <div className="w-24 h-24 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-sm flex items-center justify-center shadow-[0_0_60px_rgba(109,40,217,0.45)]">
-                <span className="text-3xl font-bold tracking-tight text-white">
-                  ZP<span className="text-primary">.</span>
+        <div className="flex items-center gap-4 md:gap-6">
+          {WORDS.map((word) => (
+            <span
+              key={word}
+              className="inline-block whitespace-nowrap text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight"
+            >
+              {word.split("").map((ch, ci) => (
+                <span
+                  key={ci}
+                  className="pl-letter inline-block text-white opacity-0 [transform-style:preserve-3d] [perspective:400px] drop-shadow-[0_0_25px_rgba(167,139,250,0.4)]"
+                >
+                  {ch}
                 </span>
-              </div>
-            </div>
-          </div>
+              ))}
+            </span>
+          ))}
         </div>
 
-        <div className="pl-loading mt-4 flex items-center gap-3">
-          <span className="text-xs font-medium tracking-[0.35em] text-zinc-400">
-            LOADING
-          </span>
-          <span className="flex items-center gap-1">
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"
-              style={{ animationDelay: "0ms" }}
-            />
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"
-              style={{ animationDelay: "120ms" }}
-            />
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"
-              style={{ animationDelay: "240ms" }}
-            />
-          </span>
+        <div className="mt-8 w-[280px] md:w-[340px] h-[3px] rounded-full bg-white/10 overflow-hidden">
+          <div className="pl-line h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-primary via-accent to-primary shadow-[0_0_20px_rgba(139,92,246,0.6)]" />
         </div>
+
+        <p className="pl-sub mt-5 text-sm tracking-[0.3em] text-muted-foreground opacity-0 uppercase">
+          Software Engineer
+        </p>
       </div>
 
       <div className="pl-panel-top absolute top-0 left-0 right-0 h-1/2 bg-[#0a0a0a] pointer-events-none" />
       <div className="pl-panel-bottom absolute bottom-0 left-0 right-0 h-1/2 bg-[#0a0a0a] pointer-events-none" />
-    </div>
-  );
-}
-
-function TechIcon({
-  icon,
-  index,
-}: {
-  icon: (typeof TECH_ICONS)[number];
-  index: number;
-}) {
-  const dark = icon.hex.toLowerCase() === "000000";
-  const fill = dark ? "#d4d4d8" : `#${icon.hex}`;
-  const color = dark ? "#d4d4d8" : `#${icon.hex}`;
-
-  return (
-    <div
-      className="pl-icon absolute left-1/2 top-1/2 opacity-0 will-change-transform"
-      style={{ width: 44, height: 44 }}
-      data-index={index}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        width={44}
-        height={44}
-        fill={fill}
-        className="drop-shadow-[0_0_14px_rgba(167,139,250,0.35)]"
-      >
-        <path d={icon.path} />
-      </svg>
-      <span
-        className="absolute left-1/2 -translate-x-1/2 top-full mt-1 text-[9px] font-medium uppercase tracking-wider whitespace-nowrap"
-        style={{ color }}
-        aria-hidden
-      >
-        {icon.title.replace("OpenJDK", "Java").replace("Next.js", "Next")}
-      </span>
     </div>
   );
 }
