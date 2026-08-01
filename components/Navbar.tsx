@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import { Sun, Moon, Menu, X } from "lucide-react";
+import { scrollToId, scrollToTop } from "@/lib/lenis";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -27,8 +28,7 @@ export function Navbar() {
 
   const handleNav = (href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    scrollToId(href);
   };
 
   return (
@@ -44,7 +44,7 @@ export function Navbar() {
           href="#"
           onClick={(e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            scrollToTop();
           }}
           className="text-lg font-bold tracking-tight hover:text-primary transition-colors"
         >

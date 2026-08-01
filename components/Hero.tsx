@@ -11,8 +11,8 @@ export function Hero() {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <MouseTracker />
       
-      <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
-      <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-5" />
+      <div data-parallax="0.3" className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
+      <div data-parallax="0.15" className="absolute inset-0 bg-[url('/grid.svg')] opacity-5" />
       
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-20">
         <motion.div
