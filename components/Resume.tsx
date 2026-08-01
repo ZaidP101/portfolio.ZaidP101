@@ -3,8 +3,7 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Download, ExternalLink } from "lucide-react";
+import { Download } from "lucide-react";
 
 export function Resume() {
   return (
@@ -39,20 +38,8 @@ export function Resume() {
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.5 }}
         >
-          <Card className="hover:border-primary/50 transition-all duration-300 overflow-hidden">
-            <CardContent className="p-0">
-              <div className="aspect-[8.5/11] w-full bg-muted relative">
-                <iframe
-                  src="/ZaidP_Resume.pdf#view=fitH"
-                  className="absolute inset-0 w-full h-full"
-                  title="Resume PDF"
-                />
-              </div>
-            </CardContent>
-          </Card>
-
           <motion.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -66,17 +53,6 @@ export function Resume() {
               >
                 <Download className="w-5 h-5" />
                 Download PDF
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <a
-                href="/ZaidP_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2"
-              >
-                <ExternalLink className="w-5 h-5" />
-                Open in New Tab
               </a>
             </Button>
           </motion.div>
