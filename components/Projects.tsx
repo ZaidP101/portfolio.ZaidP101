@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import {
   ExternalLink,
   Globe,
@@ -13,6 +14,7 @@ import {
   Dumbbell,
   ListTodo,
   MessageSquareReply,
+  Download,
 } from "lucide-react";
 
 const projects = [
@@ -47,12 +49,13 @@ const projects = [
     forks: 0,
   },
   {
-    title: "Smart Email Reply Assistant",
+    title: "flashmail.ai",
     description:
-      "AI-powered email assistant that generates contextual, professional replies via Gemini API with tone/style customization. Includes a Gmail Chrome extension with a 'Generate with AI' button.",
+      "AI-powered email assistant that generates contextual, professional replies via Gemini API with tone/style customization. Includes a Chrome extension with a 'Generate with AI' button for seamless Gmail integration.",
     icon: MessageSquareReply,
-    tech: ["Java", "Spring Boot", "React", "Gemini API", "Chrome Extension"],
+    tech: ["Java", "Spring Boot", "React", "Gemini API", "Chrome Extension", "Python", "FastAPI"],
     github: "https://github.com/ZaidP101/Smart-Email-Reply-Assistant",
+    downloadUrl: "/flashmail-2.0.xpi",
     stars: 0,
     forks: 0,
   },
@@ -62,10 +65,11 @@ function ProjectCard({
   project,
   index,
 }: {
-  project: (typeof projects)[0];
+  project: (typeof projects)[0] & { firefoxDownload?: string; downloadUrl?: string };
   index: number;
 }) {
   const Icon = project.icon;
+  const isFlashmail = project.title === "flashmail.ai";
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -77,7 +81,17 @@ function ProjectCard({
         <CardContent className="p-6 flex flex-col h-full">
           <div className="flex items-start justify-between mb-4">
             <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-300">
-              <Icon className="w-6 h-6 text-primary" />
+              {isFlashmail ? (
+                <Image
+                  src="/flashmail-icon.png"
+                  alt="flashmail.ai"
+                  width={24}
+                  height={24}
+                  className="w-6 h-6"
+                />
+              ) : (
+                <Icon className="w-6 h-6 text-primary" />
+              )}
             </div>
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
@@ -105,6 +119,30 @@ function ProjectCard({
               </Badge>
             ))}
           </div>
+
+          {project.downloadUrl && (
+            <Button variant="default" size="sm" asChild className="w-full mb-2">
+              <a
+                href={project.downloadUrl}
+                className="flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                Download Extension (.xpi)
+              </a>
+            </Button>
+          )}
+
+          {project.firefoxDownload && (
+            <Button variant="default" size="sm" asChild className="w-full mb-2">
+              <a
+                href={project.firefoxDownload}
+                className="flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                Install for Firefox
+              </a>
+            </Button>
+          )}
 
           <Button variant="outline" size="sm" asChild className="w-full">
             <a
