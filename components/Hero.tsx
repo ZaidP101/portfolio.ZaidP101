@@ -36,12 +36,12 @@ export function Hero() {
           </motion.div>
 
           <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent"
+            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            Zaid Patel
+            Zaid <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Patel</span>
           </motion.h1>
 
           <motion.p
@@ -111,7 +111,7 @@ export function Hero() {
         >
           <StatCard icon={Globe} value="50+" label="Repositories" />
           <StatCard icon={Zap} value="4" label="Major Projects" />
-          <StatCard icon={Brain} value="3+" label="Years Experience" />
+          <StatCard icon={Brain} value="1" label="Year Experience" />
           <StatCard icon={Code2} value="9.1" label="MCA CGPA" />
         </motion.div>
 
