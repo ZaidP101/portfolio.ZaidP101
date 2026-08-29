@@ -34,7 +34,7 @@ export function GitHubStatsClient({ stats, contributions }: Props) {
           </Badge>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
             GitHub{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <span className="text-primary">
               Statistics
             </span>
           </h2>
