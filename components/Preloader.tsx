@@ -59,7 +59,6 @@ function Preloader({ onDone }: { onDone: () => void }) {
     tl.from(".pl-letter", {
       opacity: 0,
       y: 60,
-      rotateX: -90,
       duration: 0.7,
       stagger: 0.05,
       ease: "power3.out",
@@ -101,7 +100,7 @@ function Preloader({ onDone }: { onDone: () => void }) {
               {word.split("").map((ch, ci) => (
                 <span
                   key={ci}
-                  className="pl-letter inline-block text-white opacity-0 [transform-style:preserve-3d] [perspective:400px] drop-shadow-[0_0_25px_rgba(167,139,250,0.4)]"
+                  className="pl-letter inline-block text-white"
                 >
                   {ch}
                 </span>
