@@ -14,12 +14,12 @@ const skillCategories = [
   {
     title: "Languages",
     icon: Code2,
-    skills: ["Java", "JavaScript"],
+    skills: ["Java", "JavaScript", "Python"],
   },
   {
     title: "Frameworks & Libraries",
     icon: Server,
-    skills: ["Spring Boot", "Spring Framework", "Node.js", "Express", "React.js", "Nuxt.js", "Vue.js"],
+    skills: ["Spring Boot", "Spring Framework", "Node.js", "Express", "React.js", "Nuxt.js", "Vue.js", "FastAPI"],
   },
   {
     title: "APIs & AI Tools",
