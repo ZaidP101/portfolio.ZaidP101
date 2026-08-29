@@ -166,11 +166,9 @@ export function AboutExperience() {
           <Badge variant="outline" className="mb-4 px-4 py-1.5 text-sm">
             About Me
           </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
             Background &{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Experience
-            </span>
+            <span className="text-primary">Experience</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Full Stack Developer from Mumbai with a passion for building scalable
@@ -179,7 +177,7 @@ export function AboutExperience() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="space-y-16">
           <div>
             <motion.div
               className="flex items-center gap-3 mb-8"

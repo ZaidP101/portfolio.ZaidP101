@@ -177,11 +177,9 @@ export function Projects() {
           <Badge variant="outline" className="mb-4 px-4 py-1.5 text-sm">
             Projects
           </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
             Featured{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Projects
-            </span>
+            <span className="text-primary">Projects</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             A collection of projects showcasing my expertise in full-stack

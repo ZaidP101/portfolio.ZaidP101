@@ -88,11 +88,9 @@ export function Skills() {
           <Badge variant="outline" className="mb-4 px-4 py-1.5 text-sm">
             Tech Stack
           </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
             Skills &{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Technologies
-            </span>
+            <span className="text-primary">Technologies</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Technologies I work with daily to build modern, scalable applications.

@@ -41,7 +41,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            Zaid <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Patel</span>
+            Zaid <span className="text-primary">Patel</span>
           </motion.h1>
 
           <motion.p

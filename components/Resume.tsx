@@ -20,11 +20,9 @@ export function Resume() {
           <Badge variant="outline" className="mb-4 px-4 py-1.5 text-sm">
             Resume
           </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
             Download My{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Resume
-            </span>
+            <span className="text-primary">Resume</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Get a complete overview of my experience, skills, and qualifications.
