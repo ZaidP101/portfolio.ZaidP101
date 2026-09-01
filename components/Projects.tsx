@@ -55,7 +55,7 @@ const projects = [
     icon: MessageSquareReply,
     tech: ["Java", "Spring Boot", "React", "Gemini API", "Chrome Extension", "Python", "FastAPI"],
     github: "https://github.com/ZaidP101/Smart-Email-Reply-Assistant",
-    downloadUrl: "/flashmail-2.0.xpi",
+    downloadUrl: "/downloads/flashmail-2.0.xpi",
     stars: 0,
     forks: 0,
   },
