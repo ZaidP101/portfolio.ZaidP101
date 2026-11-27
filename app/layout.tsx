@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/Navbar";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { SiteBackground } from "@/components/SiteBackground";
 import { PreloaderGate } from "@/components/Preloader";
 
 const geistSans = Geist({
@@ -19,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Zaid Patel | Software Engineer",
   description:
-    "Full Stack Developer from Mumbai specializing in Spring Boot, React, Microservices, and AI/ML integration.",
+    "Full-stack developer in Mumbai building scalable web applications, microservices, and AI-powered products.",
 };
 
 export default function RootLayout({
@@ -34,7 +35,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t!=="light");}catch(e){document.documentElement.classList.add("dark");}})();`,
+          }}
+        />
         <ThemeProvider>
+          <SiteBackground />
           <Navbar />
           <SmoothScroll>{children}</SmoothScroll>
           <PreloaderGate />
