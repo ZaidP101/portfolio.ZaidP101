@@ -74,6 +74,27 @@ export async function fetchGitHubStats(): Promise<GitHubStats> {
   };
 }
 
+interface GitHubContributionDay {
+  date: string;
+  contributionCount: number;
+}
+
+interface GitHubContributionWeek {
+  contributionDays: GitHubContributionDay[];
+}
+
+interface GitHubContributionResponse {
+  data?: {
+    user?: {
+      contributionsCollection?: {
+        contributionCalendar?: {
+          weeks?: GitHubContributionWeek[];
+        };
+      };
+    };
+  };
+}
+
 export async function fetchContributionCalendar(): Promise<ContributionDay[]> {
   try {
     const query = `
@@ -108,12 +129,13 @@ export async function fetchContributionCalendar(): Promise<ContributionDay[]> {
       return generateMockContributions();
     }
 
-    const data = await response.json();
-    const weeks = data.data?.user?.contributionsCollection?.contributionCalendar?.weeks || [];
-    
+    const data = (await response.json()) as GitHubContributionResponse;
+    const weeks =
+      data.data?.user?.contributionsCollection?.contributionCalendar?.weeks ?? [];
+
     const days: ContributionDay[] = [];
-    weeks.forEach((week: any) => {
-      week.contributionDays.forEach((day: any) => {
+    weeks.forEach((week) => {
+      week.contributionDays.forEach((day) => {
         days.push({
           date: day.date,
           count: day.contributionCount,
@@ -154,9 +176,4 @@ function generateMockContributions(): ContributionDay[] {
   }
 
   return days;
-}
-
-export function getProjectRepos(): GitHubRepo[] {
-  const projectNames = ["Documate", "Bfit", "TaskRadar", "smart-email-reply-assistance"];
-  return [];
 }

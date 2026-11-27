@@ -8,20 +8,12 @@ interface GitHubHeatmapProps {
   className?: string;
 }
 
-const LEVEL_COLORS_CLASS = [
-  "bg-zinc-200 dark:bg-zinc-800",
-  "bg-green-300 dark:bg-green-900/30",
-  "bg-green-400 dark:bg-green-800/50",
-  "bg-green-500 dark:bg-green-700/70",
-  "bg-green-600 dark:bg-green-600",
-];
-
-const LEVEL_COLORS_HEX = [
-  "#e4e4e7",
-  "#86efac",
-  "#4ade80",
-  "#22c55e",
-  "#16a34a",
+const LEVEL_CLASSES = [
+  "bg-secondary",
+  "bg-primary/20",
+  "bg-primary/40",
+  "bg-primary/65",
+  "bg-primary",
 ];
 
 export function GitHubHeatmap({ contributions, className }: GitHubHeatmapProps) {
@@ -33,69 +25,59 @@ export function GitHubHeatmap({ contributions, className }: GitHubHeatmapProps) 
   const weeks: ContributionDay[][] = [];
   let currentWeek: ContributionDay[] = [];
 
-  const contribMap = new Map(contributions.map((d) => [d.date, d]));
+  const contribMap = new Map(contributions.map((day) => [day.date, day]));
 
-  for (let d = new Date(startDate); d <= today; d.setDate(d.getDate() + 1)) {
-    const dateStr = d.toISOString().split("T")[0];
-    const contrib = contribMap.get(dateStr) || { date: dateStr, count: 0, level: 0 };
-    currentWeek.push(contrib);
+  for (let day = new Date(startDate); day <= today; day.setDate(day.getDate() + 1)) {
+    const dateStr = day.toISOString().split("T")[0];
+    const contribution =
+      contribMap.get(dateStr) || { date: dateStr, count: 0, level: 0 };
+    currentWeek.push(contribution);
 
-    if (d.getDay() === 6 || d >= today) {
+    if (day.getDay() === 6 || day >= today) {
       weeks.push(currentWeek);
       currentWeek = [];
     }
   }
 
-  const monthLabels = weeks
-    .filter((_, i) => i % 4 === 0)
-    .map((week) => {
-      const date = new Date(week[0].date);
-      return date.toLocaleString("default", { month: "short" });
-    });
-
   return (
-    <div className={className}>
-      <div className="flex items-start gap-4">
-        <div className="flex flex-col gap-1.5 text-[10px] text-muted-foreground select-none">
-          {["Sun", "", "Tue", "", "Thu", "", "Sat"].map((day, i) => (
-            <div key={day} className="h-6 flex items-end" style={{ height: "11px" }}>
-              {day && <span>{day}</span>}
+    <div className={`mx-auto w-fit ${className ?? ""}`}>
+      <div className="flex items-start gap-2">
+        <div className="flex shrink-0 flex-col gap-1 pt-0.5 text-[10px] text-muted-foreground select-none">
+          {["Sun", "", "Tue", "", "Thu", "", "Sat"].map((label, index) => (
+            <div key={index} className="flex h-3.5 items-center">
+              {label}
             </div>
           ))}
         </div>
+
         <div className="flex gap-1">
           {weeks.map((week, weekIndex) => (
-            <motion.div
-              key={weekIndex}
-              className="flex flex-col gap-1"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: weekIndex * 0.02, duration: 0.3 }}
-            >
+            <div key={weekIndex} className="flex flex-col gap-1">
               {week.map((day, dayIndex) => (
                 <motion.div
                   key={day.date}
-                  className="w-2.5 h-2.5 rounded-[2px] transition-colors"
-                    style={{
-                      backgroundColor: LEVEL_COLORS_HEX[day.level],
-                    }}
+                  title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
+                  className={`h-3.5 w-3.5 rounded-[2px] transition-colors ${LEVEL_CLASSES[day.level]}`}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ delay: weekIndex * 0.02 + dayIndex * 0.01, type: "spring", stiffness: 500 }}
-                  whileHover={{ scale: 2.5, zIndex: 10 }}
-                >
-                  <div className="absolute invisible group-hover:visible" />
-                </motion.div>
+                  transition={{
+                    delay: Math.min(weekIndex * 0.012 + dayIndex * 0.006, 0.5),
+                    type: "spring",
+                    stiffness: 500,
+                  }}
+                  whileHover={{ scale: 2.2, zIndex: 10 }}
+                />
               ))}
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
-      <div className="flex items-center gap-2 mt-4 text-xs text-muted-foreground">
+
+      <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
         <span>Less</span>
         <div className="flex gap-1">
-          {LEVEL_COLORS_CLASS.map((color, i) => (
-            <div key={i} className={`w-3 h-3 rounded-[2px] ${color}`} />
+          {LEVEL_CLASSES.map((color, index) => (
+            <div key={index} className={`h-3.5 w-3.5 rounded-[2px] ${color}`} />
           ))}
         </div>
         <span>More</span>
