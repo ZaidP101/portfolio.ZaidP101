@@ -1,14 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Badge } from "@/components/ui/badge";
-import {
-  Code2,
-  Server,
-  Globe,
-  Database,
-  Cpu,
-} from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
+import { Code2, Cpu, Database, Globe, Server } from "lucide-react";
 
 const skillCategories = [
   {
@@ -19,7 +13,16 @@ const skillCategories = [
   {
     title: "Frameworks & Libraries",
     icon: Server,
-    skills: ["Spring Boot", "Spring Framework", "Node.js", "Express", "React.js", "Nuxt.js", "Vue.js", "FastAPI"],
+    skills: [
+      "Spring Boot",
+      "Spring Framework",
+      "Node.js",
+      "Express",
+      "React.js",
+      "Nuxt.js",
+      "Vue.js",
+      "FastAPI",
+    ],
   },
   {
     title: "APIs & AI Tools",
@@ -43,80 +46,90 @@ const skillCategories = [
   },
 ];
 
-function SkillKey({ name, index }: { name: string; index: number }) {
+const allSkills = Array.from(
+  new Set(skillCategories.flatMap((category) => category.skills))
+);
+
+function SkillRow({ items, reverse }: { items: string[]; reverse?: boolean }) {
   return (
-    <motion.kbd
-      className={`
-        relative px-4 py-2.5 rounded-lg font-mono text-sm font-semibold
-        bg-gradient-to-b from-zinc-100 to-zinc-200
-        dark:from-zinc-800 dark:to-zinc-900
-        text-zinc-800 dark:text-zinc-200
-        border border-zinc-300 dark:border-zinc-700
-        shadow-[0_4px_0_0_#d4d4d8] dark:shadow-[0_4px_0_0_#27272a]
-        active:shadow-[0_1px_0_0_#d4d4d8] dark:active:shadow-[0_1px_0_0_#27272a]
-        active:translate-y-[3px]
-        cursor-default select-none
-        transition-all duration-150
-        hover:border-primary/50 hover:text-primary
-        dark:hover:border-primary/50 dark:hover:text-primary
-        hover:shadow-[0_4px_0_0_#a78bfa] dark:hover:shadow-[0_4px_0_0_#a78bfa]
-      `}
-      initial={{ opacity: 0, y: -10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.05, duration: 0.25 }}
-      whileHover={{ y: -2 }}
-      whileTap={{ y: 3 }}
-    >
-      {name}
-    </motion.kbd>
+    <div className="mask-fade-x overflow-hidden py-2">
+      <div
+        className={`flex w-max items-center ${
+          reverse
+            ? "animate-marquee [animation-direction:reverse]"
+            : "animate-marquee"
+        }`}
+      >
+        {[0, 1].map((copy) => (
+          <div
+            key={copy}
+            aria-hidden={copy === 1}
+            className="flex items-center gap-3 pr-3"
+          >
+            {items.map((skill) => (
+              <span
+                key={skill}
+                className="whitespace-nowrap rounded-full border border-border/70 bg-card/50 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
 export function Skills() {
-  return (
-    <section id="skills" className="relative py-24 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/5 to-transparent" />
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <Badge variant="outline" className="mb-4 px-4 py-1.5 text-sm">
-            Tech Stack
-          </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
-            Skills &{" "}
-            <span className="text-primary">Technologies</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Technologies I work with daily to build modern, scalable applications.
-          </p>
-        </motion.div>
+  const half = Math.ceil(allSkills.length / 2);
 
-        <div className="max-w-4xl mx-auto space-y-10">
-          {skillCategories.map((category, catIndex) => {
+  return (
+    <section id="skills" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="Tech stack"
+          title="Skills &"
+          accent="Technologies"
+          description="The tools I reach for when turning an idea into something reliable, observable, and fast."
+        />
+
+        <div className="mt-14 space-y-1">
+          <SkillRow items={allSkills.slice(0, half)} />
+          <SkillRow items={allSkills.slice(half)} reverse />
+        </div>
+
+        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category, index) => {
             const Icon = category.icon;
             return (
               <motion.div
                 key={category.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: catIndex * 0.1, duration: 0.4 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ delay: index * 0.06, duration: 0.45 }}
+                className="glass-card card-lift rounded-2xl p-5"
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Icon className="w-4 h-4 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-semibold">{category.title}</h3>
+                <div className="flex items-center justify-between">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {category.skills.length} skills
+                  </span>
                 </div>
-                <div className="flex flex-wrap gap-3">
-                  {category.skills.map((skill, i) => (
-                    <SkillKey key={skill} name={skill} index={i} />
+
+                <h3 className="mt-4 text-base font-semibold">{category.title}</h3>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg border border-border/70 bg-background/40 px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </motion.div>
