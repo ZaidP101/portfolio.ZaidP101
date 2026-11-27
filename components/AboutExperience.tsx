@@ -1,17 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import { SectionHeading } from "@/components/SectionHeading";
 import {
-  GraduationCap,
-  Briefcase,
-  MapPin,
-  Calendar,
-  Building2,
-  BookOpen,
   Award,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Calendar,
+  GraduationCap,
+  MapPin,
+  Sparkles,
 } from "lucide-react";
 
 const experience = [
@@ -50,171 +49,162 @@ const education = [
   },
 ];
 
-function ExperienceCard({
-  experience: exp,
-  index,
-}: {
-  experience: (typeof experience)[0];
-  index: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.2, duration: 0.5 }}
-    >
-      <Card className="group hover:border-primary/50 transition-all duration-300">
-        <CardContent className="p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg text-foreground">
-                  {exp.role}
-                </h3>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Building2 className="w-4 h-4" />
-                  <span>{exp.company}</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-1 text-sm text-muted-foreground shrink-0">
-              <Calendar className="w-4 h-4" />
-              <span>{exp.period}</span>
-            </div>
-          </div>
-          <p className="text-muted-foreground text-sm mb-4">
-            {exp.description}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {exp.technologies.map((tech) => (
-              <Badge key={tech} variant="secondary" className="text-xs">
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-}
+const facts = [
+  { icon: MapPin, label: "Location", value: "Mumbai, India" },
+  { icon: Sparkles, label: "Focus", value: "AI + distributed systems" },
+  { icon: GraduationCap, label: "Education", value: "MCA at GNIMS" },
+  { icon: Briefcase, label: "Status", value: "Open to opportunities" },
+];
 
-function EducationCard({
-  edu,
-  index,
-}: {
-  edu: (typeof education)[0];
-  index: number;
-}) {
+function TechChip({ label }: { label: string }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.2, duration: 0.5 }}
-    >
-      <Card className="group hover:border-primary/50 transition-all duration-300">
-        <CardContent className="p-6">
-          <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-accent/10 text-accent">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-start justify-between mb-2">
-                <div>
-                  <h3 className="font-semibold text-lg text-foreground">
-                    {edu.degree}
-                  </h3>
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <BookOpen className="w-4 h-4" />
-                    <span>{edu.institution}</span>
-                  </div>
-                </div>
-                <span className="text-sm text-muted-foreground shrink-0">
-                  {edu.period}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-primary" />
-                <span className="text-sm font-medium text-primary">
-                  {edu.score}
-                </span>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
+    <span className="rounded-lg border border-border/70 bg-card/50 px-2.5 py-1 text-xs text-muted-foreground">
+      {label}
+    </span>
   );
 }
 
 export function AboutExperience() {
   return (
-    <section id="about" className="relative py-24 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <Badge variant="outline" className="mb-4 px-4 py-1.5 text-sm">
-            About Me
-          </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
-            Background &{" "}
-            <span className="text-primary">Experience</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Full Stack Developer from Mumbai with a passion for building scalable
-            applications. Currently pursuing MCA at GNIMS with a focus on modern
-            web technologies and AI/ML integration.
-          </p>
-        </motion.div>
+    <section id="about" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="About me"
+          title="Background &"
+          accent="Experience"
+          description="Full-stack developer from Mumbai with a passion for building scalable applications — currently pursuing an MCA at GNIMS while shipping production software."
+        />
 
-        <div className="space-y-16">
-          <div>
-            <motion.div
-              className="flex items-center gap-3 mb-8"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="p-2 rounded-lg bg-primary/10">
-                <Briefcase className="w-5 h-5 text-primary" />
+        <div className="mt-16 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+          <motion.aside
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.55 }}
+            className="self-start lg:sticky lg:top-28"
+          >
+            <div className="glass-card rounded-2xl p-6 sm:p-8">
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                I care about the boring parts that make software reliable:
+                clear boundaries, sane data models, and interfaces that stay out
+                of the way. My work spans backend services, database design, and
+                the product surface on top.
+              </p>
+
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {facts.map((fact) => {
+                  const Icon = fact.icon;
+                  return (
+                    <div
+                      key={fact.label}
+                      className="rounded-xl border border-border/70 bg-background/40 p-3"
+                    >
+                      <Icon className="h-4 w-4 text-primary" />
+                      <p className="mt-2 text-[0.65rem] uppercase tracking-wider text-muted-foreground">
+                        {fact.label}
+                      </p>
+                      <p className="mt-0.5 text-sm font-medium">{fact.value}</p>
+                    </div>
+                  );
+                })}
               </div>
-              <h3 className="text-2xl font-semibold">Experience</h3>
-            </motion.div>
-            <div className="space-y-6">
-              {experience.map((exp, i) => (
-                <ExperienceCard key={exp.company} experience={exp} index={i} />
-              ))}
             </div>
-          </div>
+          </motion.aside>
 
-          <div>
-            <motion.div
-              className="flex items-center gap-3 mb-8"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="p-2 rounded-lg bg-accent/10">
-                <GraduationCap className="w-5 h-5 text-accent" />
+          <div className="space-y-12">
+            <div>
+              <div className="mb-6 flex items-center gap-3">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                  <Briefcase className="h-4 w-4" />
+                </span>
+                <h3 className="text-xl font-semibold">Experience</h3>
               </div>
-              <h3 className="text-2xl font-semibold">Education</h3>
-            </motion.div>
-            <div className="space-y-6">
-              {education.map((edu, i) => (
-                <EducationCard key={edu.institution} edu={edu} index={i} />
-              ))}
+
+              <div className="relative before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-border/70">
+                {experience.map((exp, index) => (
+                  <motion.article
+                    key={exp.company}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                    className="relative pb-6 pl-8 last:pb-0 sm:pl-10"
+                  >
+                    <span className="absolute left-0 top-2 grid h-5 w-5 -translate-x-1/2 place-items-center rounded-full border border-primary/30 bg-background">
+                      <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))]" />
+                    </span>
+
+                    <div className="glass-card card-lift rounded-2xl p-6">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <h4 className="text-base font-semibold sm:text-lg">{exp.role}</h4>
+                          <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                            <Building2 className="h-3.5 w-3.5" />
+                            {exp.company}
+                          </p>
+                        </div>
+                        <div className="flex flex-col items-start gap-1 text-xs text-muted-foreground sm:items-end">
+                          <span className="flex items-center gap-1.5">
+                            <Calendar className="h-3.5 w-3.5" />
+                            {exp.period}
+                          </span>
+                          <span className="flex items-center gap-1.5">
+                            <MapPin className="h-3.5 w-3.5" />
+                            {exp.location}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                        {exp.description}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {exp.technologies.map((tech) => (
+                          <TechChip key={tech} label={tech} />
+                        ))}
+                      </div>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-6 flex items-center gap-3">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-2/10 text-accent-2 ring-1 ring-accent-2/20">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
+                <h3 className="text-xl font-semibold">Education</h3>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {education.map((edu, index) => (
+                  <motion.div
+                    key={edu.institution}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                    className="glass-card card-lift rounded-2xl p-5"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-2/10 text-accent-2 ring-1 ring-accent-2/20">
+                        <BookOpen className="h-4 w-4" />
+                      </span>
+                      <span className="text-xs text-muted-foreground">{edu.period}</span>
+                    </div>
+                    <h4 className="mt-4 text-sm font-semibold leading-snug">
+                      {edu.degree}
+                    </h4>
+                    <p className="mt-1 text-sm text-muted-foreground">{edu.institution}</p>
+                    <p className="mt-3 flex items-center gap-1.5 text-sm font-medium text-primary">
+                      <Award className="h-3.5 w-3.5" />
+                      {edu.score}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
