@@ -10,10 +10,49 @@ import {
   Calendar,
   GraduationCap,
   MapPin,
-  Sparkles,
 } from "lucide-react";
 
-const experience = [
+type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  description: string;
+  projects?: string[];
+  technologies: string[];
+};
+
+const experience: Experience[] = [
+  {
+    company: "FLO MATTRESS",
+    role: "Full Stack Developer",
+    period: "Jun 2026 - Present",
+    location: "Mumbai",
+    description:
+      "Building internal CRM and operations platforms for a D2C mattress brand. Delivered an agent analytics dashboard, an internal ticketing system, the IndiGo FFN rewards console, and GitHub-backed milestone and issue tracking. Built the reverse-logistics returns workflow end-to-end — raise, courier booking, transit tracking, verification, refund/exchange, and customer notifications — and ran the escalation data migration.",
+    projects: [
+      "Admin Dashboard",
+      "Ticketing System",
+      "IndiGo FFN",
+      "Escalation DB Migration",
+      "GitHub Projects",
+      "Returns",
+    ],
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Bun",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
+      "ClickHouse",
+      "Zod",
+      "Tailwind CSS",
+      "GitHub API",
+    ],
+  },
   {
     company: "VEGA ENTERPRISES",
     role: "Full Stack Developer Intern",
@@ -21,6 +60,20 @@ const experience = [
     location: "Mumbai",
     description:
       "Architected a full-stack CRM from the ground up using Nuxt.js and Node.js, streamlining complex business operations and automating workflows. Designed optimized MySQL schemas, built secure RESTful APIs with role-based access, automated email dispatching, Cron jobs, and dynamic PDF generation. Developed ERP/financial modules with GST/tax calculations, discounting, and digital signature capture. Managed end-to-end production deployment on Linux servers and led Git operations for the team.",
+    projects: [
+      "Employee Module",
+      "Client Module",
+      "Vendor Module",
+      "Product Module",
+      "Service Module",
+      "Vega Details",
+      "Quotation Module",
+      "Proforma Invoice Module",
+      "Tax Invoice Module",
+      "Purchase Order Module",
+      "Inward & Outward Delivery Challan",
+      "Project & Task Management",
+    ],
     technologies: ["Nuxt.js", "Node.js", "Express", "MySQL", "REST APIs", "JWT", "Linux", "Git"],
   },
   {
@@ -49,13 +102,6 @@ const education = [
   },
 ];
 
-const facts = [
-  { icon: MapPin, label: "Location", value: "Mumbai, India" },
-  { icon: Sparkles, label: "Focus", value: "AI + distributed systems" },
-  { icon: GraduationCap, label: "Education", value: "MCA at GNIMS" },
-  { icon: Briefcase, label: "Status", value: "Open to opportunities" },
-];
-
 function TechChip({ label }: { label: string }) {
   return (
     <span className="rounded-lg border border-border/70 bg-card/50 px-2.5 py-1 text-xs text-muted-foreground">
@@ -75,41 +121,7 @@ export function AboutExperience() {
           description="Full-stack developer from Mumbai with a passion for building scalable applications — currently pursuing an MCA at GNIMS while shipping production software."
         />
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-          <motion.aside
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.55 }}
-            className="self-start lg:sticky lg:top-28"
-          >
-            <div className="glass-card rounded-2xl p-6 sm:p-8">
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                I care about the boring parts that make software reliable:
-                clear boundaries, sane data models, and interfaces that stay out
-                of the way. My work spans backend services, database design, and
-                the product surface on top.
-              </p>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {facts.map((fact) => {
-                  const Icon = fact.icon;
-                  return (
-                    <div
-                      key={fact.label}
-                      className="rounded-xl border border-border/70 bg-background/40 p-3"
-                    >
-                      <Icon className="h-4 w-4 text-primary" />
-                      <p className="mt-2 text-[0.65rem] uppercase tracking-wider text-muted-foreground">
-                        {fact.label}
-                      </p>
-                      <p className="mt-0.5 text-sm font-medium">{fact.value}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.aside>
+        <div className="mt-16">
 
           <div className="space-y-12">
             <div>
@@ -158,6 +170,24 @@ export function AboutExperience() {
                       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                         {exp.description}
                       </p>
+
+                      {exp.projects && (
+                        <div className="mt-4">
+                          <p className="text-[0.65rem] font-medium uppercase tracking-wider text-muted-foreground">
+                            Key projects
+                          </p>
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            {exp.projects.map((project) => (
+                              <span
+                                key={project}
+                                className="rounded-lg border border-primary/20 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary"
+                              >
+                                {project}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       <div className="mt-4 flex flex-wrap gap-2">
                         {exp.technologies.map((tech) => (
